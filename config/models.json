@@ -35,17 +35,18 @@
       "recommended": "fable",
       "options": [
         { "id": "fable", "label": "Fable 5.2" },
-        { "id": "opus", "label": "Opus 5.5" },
-        { "id": "sonnet", "label": "Sonnet 5.5" }
+        { "id": "opus", "label": "Opus 5.6" },
+        { "id": "sonnet", "label": "Sonnet 5.6" }
       ]
     },
     "pr_review": {
       "provider": "openai",
-      "recommended": "gpt-6.2-astra",
+      "recommended": "gpt-6.3-astra",
       "options": [
-        { "id": "gpt-6.2-astra", "label": "GPT-6.2 Astra", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"], "default_effort": "high" },
+        { "id": "gpt-6.3-astra", "label": "GPT-6.3 Astra", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"], "default_effort": "high" },
         { "id": "gpt-6.2-sol", "label": "GPT-6.2 Sol", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"], "default_effort": "high" },
-        { "id": "gpt-6-astra", "label": "GPT-6 Astra (previous generation)", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"], "default_effort": "high" },
+        { "id": "gpt-6.2-astra", "label": "GPT-6.2 Astra (previous generation)", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"], "default_effort": "high" },
+        { "id": "gpt-6-astra", "label": "GPT-6 Astra (older generation)", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"], "default_effort": "high" },
         { "id": "gpt-6.1-sol", "label": "GPT-6.1 Sol (previous generation)", "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"], "default_effort": "high" }
       ]
     }
