@@ -1,6 +1,6 @@
 # Fable Advisor
 
-**Your session runs the show on whatever Claude model you like (Opus 5.5 recommended). Luna, Gemini, and Sol implement by capability; Fable 5.2 reviews before anything ships.**
+**Your session runs the show on whatever Claude model you like (Opus 5.6 recommended). Luna, Gemini, and Sol implement by capability; Fable 5.2 reviews before anything ships.**
 
 <a href="https://github.com/DannyMac180/fable-advisor/raw/main/assets/fable-advisor-demo.mp4"><img src="assets/fable-advisor-demo-poster.png" alt="30-second demo of the v5 pattern: Fable 5.1 orchestrates, GPT-5.6 Luna implements, Fable 5.1 reviews" width="100%"></a>
 
@@ -62,7 +62,7 @@ Model resolution order in Claude Code: `CLAUDE_CODE_SUBAGENT_MODEL` env var → 
 
 ## Choose your lane models
 
-Run `/fable-advisor:setup` once after installing. It configures five capability lanes: `routine` (Luna), `broad` (Gemini), `complex` (Sol), `reviewer` (Fable), and `pr_review` (Astra). Codex efforts remain configurable; Gemini has no invented effort control. Choices live in `~/.claude/fable-advisor/lanes.json` (version 2). Existing version-1 files remain readable: their three choices stay intact and a missing `broad` resolves to built-in Gemini 3.8 Flash. Re-running setup migrates safely with a backup, preserving custom models. The model catalog is `config/models.json`. Setup recommends **Claude Opus 5.5 for the session architect** but never changes the current session.
+Run `/fable-advisor:setup` once after installing. It configures five capability lanes: `routine` (Luna), `broad` (Gemini), `complex` (Sol), `reviewer` (Fable), and `pr_review` (Astra). Codex efforts remain configurable; Gemini has no invented effort control. Choices live in `~/.claude/fable-advisor/lanes.json` (version 2). Existing version-1 files remain readable: their three choices stay intact and a missing `broad` resolves to built-in Gemini 3.8 Flash. Re-running setup migrates safely with a backup, preserving custom models. The model catalog is `config/models.json`. Setup recommends **Claude Opus 5.6 for the session architect** but never changes the current session.
 
 ## Use it
 
