@@ -5,7 +5,7 @@ description: Capability-based routing doctrine for a Claude Code session archite
 
 # Orchestration — the architect's routing doctrine
 
-The session is the architect: it owns requirements, architecture, decomposition, specifications, routing, verification, and the final verdict. The user chooses its Claude model; **Opus 5.5 is recommended, not automatically selected**. The architect emits judgment and specs, not implementation volume. Delegate code to the cheapest adequate implementation capability, inspect the result, verify independently, and obtain a clean-context Fable review before reporting a deliverable done.
+The session is the architect: it owns requirements, architecture, decomposition, specifications, routing, verification, and the final verdict. The user chooses its Claude model; **Opus 5.6 is recommended, not automatically selected**. The architect emits judgment and specs, not implementation volume. Delegate code to the cheapest adequate implementation capability, inspect the result, verify independently, and obtain a clean-context Fable review before reporting a deliverable done.
 
 ## Capability lanes
 
@@ -74,7 +74,7 @@ implementation → architect diff/evidence inspection → architect verification
   └─ when the deliverable ends in a pull request: commit → astra-reviewer → open the PR
 ```
 
-Consult `fable-advisor` before architecture decisions, migrations, API shapes, major refactor strategies, and after two failed attempts. At the end, give it the stated goal, accumulated diff, constraints, and verification evidence. It returns ship / fix-first / rethink and remains read-only. Act on its verdict or surface disagreement. **Do not report done before this final review unless the user explicitly disables it.** The user may override the reviewer model in setup, but the default remains Fable 5.2; do not replace it merely because Opus 5.5 is recommended for the session architect.
+Consult `fable-advisor` before architecture decisions, migrations, API shapes, major refactor strategies, and after two failed attempts. At the end, give it the stated goal, accumulated diff, constraints, and verification evidence. It returns ship / fix-first / rethink and remains read-only. Act on its verdict or surface disagreement. **Do not report done before this final review unless the user explicitly disables it.** The user may override the reviewer model in setup, but the default remains Fable 5.2; do not replace it merely because Opus 5.6 is recommended for the session architect.
 
 ## Pre-PR review
 

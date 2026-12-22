@@ -1,6 +1,6 @@
 # Fable Advisor
 
-**Your session runs the show on whatever Claude model you like (Opus 5.5 recommended). Luna, Gemini, and Sol implement by capability; Fable 5.2 reviews before anything ships.**
+**Your session runs the show on whatever Claude model you like (Opus 5.6 recommended). Luna, Gemini, and Sol implement by capability; Fable 5.2 reviews before anything ships.**
 
 <a href="https://github.com/DannyMac180/fable-advisor/raw/main/assets/fable-advisor-demo.mp4"><img src="assets/fable-advisor-demo-poster.png" alt="30-second demo of the v5 pattern: Fable 5.1 orchestrates, GPT-5.6 Luna implements, Fable 5.1 reviews" width="100%"></a>
 
@@ -62,7 +62,7 @@ Model resolution order in Claude Code: `CLAUDE_CODE_SUBAGENT_MODEL` env var → 
 
 ## Choose your lane models
 
-Run `/fable-advisor:setup` once after installing. It configures five capability lanes: `routine` (Luna), `broad` (Gemini), `complex` (Sol), `reviewer` (Fable), and `pr_review` (Astra). Codex efforts remain configurable; Gemini has no invented effort control. Choices live in `~/.claude/fable-advisor/lanes.json` (version 2). Existing version-1 files remain readable: their three choices stay intact and a missing `broad` resolves to built-in Gemini 3.8 Flash. Re-running setup migrates safely with a backup, preserving custom models. The model catalog is `config/models.json`. Setup recommends **Claude Opus 5.5 for the session architect** but never changes the current session.
+Run `/fable-advisor:setup` once after installing. It configures five capability lanes: `routine` (Luna), `broad` (Gemini), `complex` (Sol), `reviewer` (Fable), and `pr_review` (Astra). Codex efforts remain configurable; Gemini has no invented effort control. Choices live in `~/.claude/fable-advisor/lanes.json` (version 2). Existing version-1 files remain readable: their three choices stay intact and a missing `broad` resolves to built-in Gemini 3.8 Flash. Re-running setup migrates safely with a backup, preserving custom models. The model catalog is `config/models.json`. Setup recommends **Claude Opus 5.6 for the session architect** but never changes the current session.
 
 ## Use it
 
@@ -120,7 +120,7 @@ touching 3+ files, consult the fable-advisor agent and act on its verdict.
 
 **Upgrading from 6.3?** 6.4 moves the complex lane to **GPT-6.2 Sol** (`gpt-6.2-sol`) and pre-PR review to **GPT-6.2 Astra** (`gpt-6.2-astra`), both at effort `high` by default. Lanes you never configured pick up the new defaults automatically. A `lanes.json` saved by `/fable-advisor:setup` keeps the models it names, so if yours pins `gpt-6.1-sol` or `gpt-6-astra`, run `/fable-advisor:setup` again (or edit `~/.claude/fable-advisor/lanes.json`) to move to 6.2. The previous models stay in the catalog as options.
 
-**Upgrading from v5?** v6 stops telling you which model to run the session on: use whichever you think is best (I use Opus 5.5). The lanes move to GPT-6: **`codex-implementer` is renamed `luna-implementer`** and runs `gpt-6-luna`, and `sol-implementer` runs `gpt-6-sol`. Each lane now has a default effort (Luna `max`, Sol `high`), so the spec's `REASONING:` line is only needed to override it. Delegations are labelled with the model running them, and the agents have UI colours. Update anything (a `CLAUDE.md`, a script) that calls `codex-implementer` by name.
+**Upgrading from v5?** v6 stops telling you which model to run the session on: use whichever you think is best (I use Opus 5.6). The lanes move to GPT-6: **`codex-implementer` is renamed `luna-implementer`** and runs `gpt-6-luna`, and `sol-implementer` runs `gpt-6-sol`. Each lane now has a default effort (Luna `max`, Sol `high`), so the spec's `REASONING:` line is only needed to override it. Delegations are labelled with the model running them, and the agents have UI colours. Update anything (a `CLAUDE.md`, a script) that calls `codex-implementer` by name.
 
 **Upgrading from v4?** v5 moves the session architect from Opus to **Fable 5.1**, replaces the Fable 5 `fable-implementer` lane with **`sol-implementer`** (GPT-5.6 Sol via Codex), and **unpins reasoning effort everywhere** — the architect names it per task in a new sixth spec line. The advisor is now Fable 5.1. The Codex plugin integration is new and optional. If you still want a Claude implementation lane, grab [`fable-implementer.md` from the v4.0 tree](https://github.com/DannyMac180/fable-advisor/blob/ad2bdc3/agents/fable-implementer.md).
 

@@ -3,7 +3,7 @@ description: Configure routine, broad, complex, reviewer and pre-PR review lanes
 allowed-tools: Bash, Read, Write, AskUserQuestion
 ---
 
-Configure the five capability lanes; the parent Claude Code session model is **never** changed. Recommend **Claude Opus 5.5** as the session architect, but leave the user's selection alone.
+Configure the five capability lanes; the parent Claude Code session model is **never** changed. Recommend **Claude Opus 5.6** as the session architect, but leave the user's selection alone.
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/config/models.json` and, if present, `~/.claude/fable-advisor/lanes.json`. Use `node "${CLAUDE_PLUGIN_ROOT}/scripts/resolve-lanes.mjs"` to display the effective choices before asking. A version-1 file without `broad` is valid: resolve that lane to the built-in `gemini-3.8-flash-medium` recommendation until the user opts to save version 2. Missing lanes use catalog defaults, but preserve any present custom model and effort. If JSON is invalid or an unknown future version, stop and ask the user rather than overwriting it.
 2. Preflight both providers, without changing auth or global configuration:
