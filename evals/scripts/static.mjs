@@ -17,7 +17,9 @@ const textFiles = ['README.md', 'commands/setup.md', 'skills/orchestration/SKILL
 for (const name of ['routine', 'broad', 'complex', 'reviewer', 'pr_review']) {
   check(`catalog ${name}`, () => assert(catalog[name]?.options.some(o => o.id === catalog[name].recommended), `missing recommended ${name}`));
 }
-check('recommended model IDs', () => assert(catalog.routine.recommended === 'gpt-6-luna' && catalog.broad.recommended === 'gemini-3.8-flash-medium' && catalog.complex.recommended === 'gpt-6.2-sol' && catalog.reviewer.recommended === 'fable' && catalog.pr_review.recommended === 'gpt-6.2-astra', 'wrong model mapping'));
+check('recommended model IDs', () => assert(catalog.routine.recommended === 'gpt-6-luna' && catalog.broad.recommended === 'gemini-3.8-flash-medium' && catalog.complex.recommended === 'gpt-6.2-sol' && catalog.reviewer.recommended === 'fable' && catalog.pr_review.recommended === 'gpt-6.3-astra', 'wrong model mapping'));
+check('reviewer labels match their aliases', () => { for (const o of catalog.reviewer.options) assert(o.label.toLowerCase().startsWith(`${o.id} `), `label mismatch ${o.id}`); });
+check('previous Astra pins keep validating', () => { for (const id of ['gpt-6.2-astra','gpt-6-astra']) assert(catalog.pr_review.options.some(o => o.id === id), `dropped ${id}`); });
 check('effort preservation', () => assert(catalog.routine.options[0].default_effort === 'max' && catalog.complex.options[0].default_effort === 'high' && !('efforts' in catalog.broad.options[0]), 'invalid effort schema'));
 check('all agents exist', () => { for (const name of ['luna','gemini','sol']) assert(existsSync(join(root, `agents/${name}-implementer.md`)), `missing ${name}`); assert(existsSync(join(root, 'agents/astra-reviewer.md')), 'missing astra-reviewer'); });
 check('Markdown frontmatter', () => { for (const file of textFiles.filter(f => f.endsWith('.md') && f !== 'README.md')) { const s = read(file); assert(/^---\n[\s\S]+?\n---\n/.test(s), file); assert(/^(name|description):/m.test(s), file); } });
@@ -44,7 +46,7 @@ writeFileSync(join(temp,'choices.json'),JSON.stringify({
   broad:{provider:'google',model:'gemini-3.8-flash-medium'},
   complex:{provider:'openai',model:'gpt-6.2-sol',effort:'high'},
   reviewer:{provider:'anthropic',model:'fable'},
-  pr_review:{provider:'openai',model:'gpt-6.2-astra',effort:'high'}
+  pr_review:{provider:'openai',model:'gpt-6.3-astra',effort:'high'}
 }));
 const basePath = '/usr/bin:/bin';
 function run(command, args, opts={}) { return spawnSync(command, args, { encoding:'utf8', ...opts }); }
@@ -249,7 +251,7 @@ check('codex lane: edits inside a submodule count as changes', () => {
 });
 check('codex review: read-only, pinned to a SHA, verdict parsed', () => {
   const r=codexFixture('review-pass',['pr_review','--base','main']);
-  assert(r.status===0 && r.stdout.includes('STATUS: complete') && r.stdout.includes('REASON: VERDICT: pass') && r.stdout.includes(`REVIEWED: ${r.head}`) && r.stdout.includes('LANE: astra-reviewer · GPT-6.2 Astra (gpt-6.2-astra) · effort high (config)'), r.stdout+r.stderr);
+  assert(r.status===0 && r.stdout.includes('STATUS: complete') && r.stdout.includes('REASON: VERDICT: pass') && r.stdout.includes(`REVIEWED: ${r.head}`) && r.stdout.includes('LANE: astra-reviewer · GPT-6.3 Astra (gpt-6.3-astra) · effort high (config)'), r.stdout+r.stderr);
   assert(flag(r.log,'--sandbox')==='read-only' && /git diff [0-9a-f]{40}\.\.\./.test(r.log.stdin) && r.log.stdin.includes(`...${r.head}`) && !/\.\.\.HEAD\b/.test(r.log.stdin), 'review not pinned or not read-only');
   const f=codexFixture('review-fixfirst',['pr_review','--base','main']);
   assert(f.status===0 && f.stdout.includes('REASON: VERDICT: fix-first'), f.stdout);
